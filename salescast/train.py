@@ -105,7 +105,7 @@ def chart_forecast(df: pd.DataFrame, fc: pd.DataFrame, store_id: int, path: Path
     plt.close(fig)
 
 
-def main(argv=None) -> dict:
+def run(argv=None) -> dict:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--quick", action="store_true", help="1 fold and no neural net (for CI)")
     args = parser.parse_args(argv)
@@ -167,6 +167,11 @@ def main(argv=None) -> dict:
           "## Feature drift, 2025 vs 2022-2024 (PSI)", "", _table(drift), ""]
     (REPORTS / "model_report.md").write_text("\n".join(md))
     return {"summary": summary, "trends": trend_table, "anomalies": anomalies, "champion": meta, "drift": drift}
+
+
+def main(argv=None) -> None:
+    """Console entry point. Returns None so the shell sees exit code 0 on success."""
+    run(argv)
 
 
 if __name__ == "__main__":
